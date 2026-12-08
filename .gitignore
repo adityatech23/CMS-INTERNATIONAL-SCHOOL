@@ -8,5 +8,6 @@ coverage/
 !.env.example
 uploads/
 private_uploads/
-data/
+portal_uploads/
+/data/
 
