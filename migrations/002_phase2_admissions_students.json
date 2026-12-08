@@ -1,0 +1,38 @@
+{
+  "version": "002",
+  "name": "phase2_admissions_and_student_management",
+  "description": "Extends platform with full Admission Enquiry CRM, Online Admission Applications, Document Review, Student Registration, Class/Section Management, Academic Sessions, Promotions, Parent Directory, Notifications, and Multi-Role RBAC.",
+  "collectionsAdded": [
+    "enquiryFollowups",
+    "enquiryNotes",
+    "admissionStatusHistory",
+    "admissionApplications",
+    "applicationDocuments",
+    "admissionSettings",
+    "students",
+    "parents",
+    "studentGuardians",
+    "studentDocuments",
+    "academicSessions",
+    "schoolClasses",
+    "schoolSections",
+    "studentEnrollments",
+    "studentPromotions",
+    "studentActivityLogs",
+    "notificationLogs",
+    "schemaMigrations"
+  ],
+  "collectionsExtended": [
+    "staffInvites",
+    "users",
+    "admissionEnquiries"
+  ],
+  "indexesRequired": [
+    { "collection": "admissionEnquiries", "fields": ["schoolId", "status", "createdAt"] },
+    { "collection": "admissionApplications", "fields": ["schoolId", "status", "createdAt"] },
+    { "collection": "students", "fields": ["schoolId", "academicSession", "className", "status"] },
+    { "collection": "studentEnrollments", "fields": ["schoolId", "studentDocId", "academicSession"] },
+    { "collection": "notificationLogs", "fields": ["schoolId", "createdAt"] }
+  ],
+  "idempotentSeedRunner": "runPhase2Migrations"
+}

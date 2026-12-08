@@ -1,0 +1,51 @@
+{
+  "version": "004",
+  "name": "phase4_teacher_and_parent_portal",
+  "description": "Adds Teacher profiles, school subjects, teacher subject/class assignments, deterministic parent portal accounts & verification logs, homework & assignments with scoped attachments, parent-school query ticketing & threaded messages, user-targeted notifications, notification preferences, and notification delivery logs with full multi-tenant schoolId and RBAC isolation.",
+  "collectionsAdded": [
+    "teachers",
+    "subjects",
+    "teacherSubjectAssignments",
+    "teacherClassAssignments",
+    "parentAccounts",
+    "parentVerificationRecords",
+    "homeworkAssignments",
+    "assignmentAttachments",
+    "parentQueries",
+    "queryAssignments",
+    "queryMessages",
+    "userNotifications",
+    "notificationPreferences",
+    "notificationDeliveryLogs"
+  ],
+  "collectionsExtended": [
+    "students",
+    "parents",
+    "studentEnrollments",
+    "attendanceRecords",
+    "attendanceCorrections",
+    "attendanceAuditLogs",
+    "studentFeeAssignments",
+    "studentFeeInstallments",
+    "feePayments",
+    "paymentAllocations",
+    "feeReceipts",
+    "studentConcessions",
+    "feeReminders",
+    "paymentGatewayOrders",
+    "paymentGatewayEvents",
+    "financialAuditLogs",
+    "schoolSections",
+    "notificationLogs"
+  ],
+  "indexesRequired": [
+    { "collection": "teachers", "fields": ["schoolId", "email"] },
+    { "collection": "teachers", "fields": ["schoolId", "teacherCode"] },
+    { "collection": "homeworkAssignments", "fields": ["schoolId", "className", "status"] },
+    { "collection": "parentQueries", "fields": ["schoolId", "parentEmail", "status"] },
+    { "collection": "parentQueries", "fields": ["schoolId", "assignedToEmail", "status"] },
+    { "collection": "queryMessages", "fields": ["schoolId", "queryId"] },
+    { "collection": "userNotifications", "fields": ["schoolId", "recipientEmail", "isRead"] }
+  ],
+  "idempotentSeedRunner": "runPhase4Migrations"
+}

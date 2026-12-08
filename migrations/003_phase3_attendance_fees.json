@@ -1,0 +1,41 @@
+{
+  "version": "003",
+  "name": "phase3_attendance_and_fees_management",
+  "description": "Adds daily attendance records, correction audit trails, attendance alerts/settings, configurable fee categories & structures, decimal-safe student fee assignments, installments, immutable payments/receipts, discounts/concessions, refunds/adjustments, defaulter reminders, online payment gateway orders/events, and Phase 3 RBAC roles (accountant, attendance_officer, task-scoped data_entry_operator).",
+  "collectionsAdded": [
+    "attendanceSettings",
+    "attendanceRecords",
+    "attendanceCorrections",
+    "attendanceAuditLogs",
+    "feeCategories",
+    "feeStructures",
+    "feeStructureItems",
+    "studentFeeAssignments",
+    "studentFeeInstallments",
+    "feePayments",
+    "paymentAllocations",
+    "feeReceipts",
+    "feeDiscounts",
+    "studentConcessions",
+    "feeAdjustments",
+    "feeRefunds",
+    "feeReminders",
+    "paymentGatewayOrders",
+    "paymentGatewayEvents",
+    "financialAuditLogs",
+    "paymentSettings"
+  ],
+  "collectionsExtended": [
+    "staffInvites",
+    "users",
+    "notificationLogs"
+  ],
+  "indexesRequired": [
+    { "collection": "attendanceRecords", "fields": ["schoolId", "attendanceDate", "className", "sectionName"] },
+    { "collection": "attendanceRecords", "fields": ["schoolId", "studentDocId", "academicSession"] },
+    { "collection": "studentFeeAssignments", "fields": ["schoolId", "academicSession", "className", "status"] },
+    { "collection": "studentFeeInstallments", "fields": ["schoolId", "studentDocId", "status", "dueDate"] },
+    { "collection": "feePayments", "fields": ["schoolId", "studentDocId", "paymentDate"] }
+  ],
+  "idempotentSeedRunner": "runPhase3Migrations"
+}

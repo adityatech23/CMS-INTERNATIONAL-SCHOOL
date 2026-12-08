@@ -1,0 +1,33 @@
+{
+  "version": "001",
+  "name": "phase1_school_website_and_cms",
+  "description": "Baseline collections for School Website, CMS pages, media, academics public catalog, enquiries, and RBAC.",
+  "collections": [
+    "schools",
+    "users",
+    "staffInvites",
+    "schoolSettings",
+    "homepageSettings",
+    "schoolMessages",
+    "managementMembers",
+    "websitePages",
+    "websiteSections",
+    "academicYears",
+    "academicPrograms",
+    "academicClasses",
+    "facilities",
+    "galleryCategories",
+    "galleries",
+    "mediaFiles",
+    "newsArticles",
+    "events",
+    "notices",
+    "publicDocuments",
+    "achievements",
+    "admissionEnquiries",
+    "contactEnquiries",
+    "seoMetadata",
+    "auditLogs"
+  ],
+  "appliedBy": "phase1_bootstrap"
+}

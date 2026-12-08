@@ -1,0 +1,8 @@
+{
+  "name": "Alderbrook International Academy — School Website & CMS",
+  "description": "Complete responsive K-12 school website integrated with a role-based Content Management System, admissions and contact workflows, gallery, notices, public disclosures, and SEO controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
